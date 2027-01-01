@@ -4,8 +4,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "00:00"
+      interval: "cron"
+      cronjob: "0 0 * * *"
       timezone: "Asia/Shanghai"
     open-pull-requests-limit: 10
     target-branch: "dev"
@@ -22,11 +22,12 @@ updates:
 
   - package-ecosystem: "docker-compose"
     directories:
+      - "/webserver/freenginx"
       - "/webserver/nginx"
       - "/webserver/openresty"
     schedule:
-      interval: "daily"
-      time: "00:00"
+      interval: "cron"
+      cronjob: "0 0 * * *"
       timezone: "Asia/Shanghai"
     open-pull-requests-limit: 10
     target-branch: "dev"
