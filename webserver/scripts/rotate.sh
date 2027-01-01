@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Description: This script is used to rotate web server logs and push message to tgbot and bark server.
-# Copyright (c) 2025-2026 honeok <i@honeok.com>
+# Copyright (c) 2025-2027 honeok <i@honeok.com>
 
 set -eEuo pipefail
 
@@ -98,7 +98,7 @@ check_srv() {
     web_srv=("freenginx" "nginx" "openresty" "tengine")
 
     for ((i = 0; i < ${#web_srv[@]}; i++)); do
-        if docker ps --filter "name=${web_srv[i]}" -q | grep -q .; then
+        if [ -n "$(docker ps --filter "name=${web_srv[i]}" -q)" ]; then
             CONTAINER_NAME="${web_srv[i]}"
             break
         fi
